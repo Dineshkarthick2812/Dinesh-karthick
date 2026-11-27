@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import { CERTIFICATES, PROFILE, type CertificateItem } from "@/data/portfolioData";
-import { ACCENT_THEME } from "@/components/ui/AccentStyles";
 import { SectionHeader } from "@/components/ui/MotionPrimitives";
 
 const CERT_CATEGORIES: Array<"All" | CertificateItem["category"]> = [
@@ -23,10 +22,6 @@ const CERT_CATEGORIES: Array<"All" | CertificateItem["category"]> = [
   "Technical Workshops",
 ];
 
-/**
- * Renders a crisp high-resolution digital certificate preview inside the card or fullscreen lightbox,
- * or displays an actual scanned certificate image when `cert.imageUrl` is supplied.
- */
 function CertificateVisual({
   cert,
   large = false,
@@ -34,8 +29,6 @@ function CertificateVisual({
   cert: CertificateItem;
   large?: boolean;
 }) {
-  const theme = ACCENT_THEME[cert.accent];
-
   if (cert.imageUrl) {
     return (
       <img
@@ -48,39 +41,32 @@ function CertificateVisual({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border ${theme.border} bg-gradient-to-br from-[#0a132c] via-[#070d20] to-[#0b1024] ${
-        large ? "p-8 sm:p-12" : "p-5"
+      className={`relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#16212C] to-[#0F171E] ${
+        large ? "p-8 sm:p-10" : "p-5"
       }`}
     >
-      {/* Subtle circuit corner lines */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full blur-2xl opacity-30"
-        style={{ background: theme.hex }}
-      />
-
       <div className="relative z-10 flex flex-col justify-between h-full">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className={`flex h-8 w-8 items-center justify-center rounded-lg border ${theme.badge}`}>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00A8E1]/15 border border-[#00A8E1]/35 text-[#00A8E1]">
               <ShieldCheck className="h-4 w-4" />
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8197A4]">
               {cert.credentialId}
             </span>
           </div>
-          <span className="rounded-full border border-slate-700 bg-slate-900/80 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+          <span className="rounded bg-[#0F171E] border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
             {cert.year}
           </span>
         </div>
 
-        <div className={large ? "my-8 space-y-3" : "my-4 space-y-1.5"}>
-          <p className={`font-mono uppercase tracking-[0.22em] ${large ? "text-xs" : "text-[10px]"} ${theme.text}`}>
-            Verified Credential // {cert.category}
+        <div className={large ? "my-7 space-y-2.5" : "my-4 space-y-1.5"}>
+          <p
+            className={`font-semibold uppercase tracking-wider text-[#00A8E1] ${
+              large ? "text-xs" : "text-[10px]"
+            }`}
+          >
+            Verified Credential • {cert.category}
           </p>
           <h4
             className={`font-display font-bold text-white leading-snug ${
@@ -89,29 +75,28 @@ function CertificateVisual({
           >
             {cert.title}
           </h4>
-          <p className={`text-slate-300 ${large ? "text-base" : "text-xs"}`}>
-            Issued to <span className="font-semibold text-white">{PROFILE.name}</span> • {cert.issuer}
+          <p className={`text-[#99B0BE] ${large ? "text-base" : "text-xs"}`}>
+            Issued to <span className="font-semibold text-white">{PROFILE.name}</span> •{" "}
+            {cert.issuer}
           </p>
           {large && (
-            <p className="pt-2 text-sm text-slate-300/90 max-w-2xl leading-relaxed">
-              {cert.summary}
-            </p>
+            <p className="pt-2 text-sm text-slate-200 max-w-2xl leading-relaxed">{cert.summary}</p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
           <div className="flex flex-wrap gap-1.5">
             {cert.skillsValidated.slice(0, large ? 4 : 2).map((sk) => (
               <span
                 key={sk}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[10px] text-slate-200"
+                className="inline-flex items-center gap-1 rounded border border-white/10 bg-[#0F171E] px-2 py-0.5 font-mono text-[10px] text-slate-200"
               >
-                <CheckCircle2 className="h-3 w-3 text-cyan-400" />
+                <CheckCircle2 className="h-3 w-3 text-[#00A8E1]" />
                 {sk}
               </span>
             ))}
           </div>
-          <span className="font-mono text-[10px] text-cyan-300/80">B.E. ECE PORTFOLIO</span>
+          <span className="font-mono text-[10px] text-[#8197A4]">B.E. ECE PORTFOLIO</span>
         </div>
       </div>
     </div>
@@ -119,7 +104,8 @@ function CertificateVisual({
 }
 
 export default function CertificationsSection() {
-  const [selectedCategory, setSelectedCategory] = useState<(typeof CERT_CATEGORIES)[number]>("All");
+  const [selectedCategory, setSelectedCategory] =
+    useState<(typeof CERT_CATEGORIES)[number]>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -130,7 +116,6 @@ export default function CertificationsSection() {
 
   useEffect(() => {
     if (activeIndex === null) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveIndex(null);
       if (e.key === "ArrowRight") {
@@ -142,7 +127,6 @@ export default function CertificationsSection() {
         );
       }
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeIndex, filtered.length]);
@@ -150,20 +134,23 @@ export default function CertificationsSection() {
   const activeCert = activeIndex !== null ? filtered[activeIndex] ?? null : null;
 
   return (
-    <section id="certifications" className="relative z-10 py-20 sm:py-28 scroll-mt-20">
+    <section
+      id="certifications"
+      className="py-16 sm:py-24 scroll-mt-20 border-t border-white/10"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="05 // Credentials & Recognition"
+          eyebrow="Verified Credentials & Recognition"
           title="Certifications &"
           highlight="Achievements"
-          subtitle="Interactive gallery of technical certifications, AWS Cloud badges, innovation awards, conference leadership, and hands-on workshops. Click any credential for fullscreen preview."
+          subtitle="AWS Cloud badges, Graduate Innovation Engineer recognition, Ideathon award, conference leadership, industrial certificates, and technical workshops. Click any credential to inspect."
         />
 
-        {/* Category Filter Tabs */}
+        {/* Category Tabs */}
         <div
           role="tablist"
-          aria-label="Filter certifications by category"
-          className="flex flex-wrap gap-2.5 mb-10"
+          aria-label="Filter certifications"
+          className="flex flex-wrap gap-2 mb-8"
         >
           {CERT_CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -177,10 +164,10 @@ export default function CertificationsSection() {
                   setSelectedCategory(category);
                   setActiveIndex(null);
                 }}
-                className={`rounded-full px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all ${
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
                   active
-                    ? "bg-gradient-to-r from-purple-500/25 to-cyan-500/25 text-cyan-200 border border-cyan-400/50 shadow-neon-cyan"
-                    : "bg-slate-900/60 text-slate-400 border border-slate-700/70 hover:text-white hover:border-slate-500"
+                    ? "bg-[#00A8E1] text-white"
+                    : "bg-[#1B2530] text-[#99B0BE] border border-white/10 hover:text-white hover:border-white/25"
                 }`}
               >
                 {category}
@@ -189,55 +176,52 @@ export default function CertificationsSection() {
           })}
         </div>
 
-        {/* Certificate Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((cert, idx) => {
-            const theme = ACCENT_THEME[cert.accent];
-            return (
-              <motion.div
-                key={cert.id}
-                layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
-                className={`group glass-panel glass-panel-hover rounded-3xl border ${theme.border} ${theme.hoverBorder} ${theme.glow} p-5 flex flex-col justify-between`}
-              >
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Open fullscreen preview for ${cert.title}`}
-                    className="relative w-full text-left cursor-pointer focus-visible:outline-none"
-                  >
-                    <CertificateVisual cert={cert} />
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-cyan-400/40 bg-obsidian/85 px-2.5 py-1 font-mono text-[10px] text-cyan-200 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      <Maximize2 className="h-3 w-3" />
-                      Fullscreen
-                    </span>
-                  </button>
-
-                  <p className="mt-4 text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-                    {cert.summary}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                    <Award className={`h-4 w-4 ${theme.text}`} />
-                    {cert.issuer.split("•")[0].trim()}
+        {/* Certificate Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filtered.map((cert, idx) => (
+            <motion.div
+              key={cert.id}
+              layout={!prefersReducedMotion}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.2) }}
+              className="group prime-panel prime-card-hover rounded-2xl p-4 flex flex-col justify-between"
+            >
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Open fullscreen preview for ${cert.title}`}
+                  className="relative w-full text-left cursor-pointer"
+                >
+                  <CertificateVisual cert={cert} />
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-md bg-[#0F171E]/90 border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <Maximize2 className="h-3 w-3 text-[#00A8E1]" />
+                    Preview
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`font-mono text-[11px] uppercase tracking-wider ${theme.text} hover:underline`}
-                  >
-                    Inspect →
-                  </button>
-                </div>
-              </motion.div>
-            );
-          })}
+                </button>
+
+                <p className="mt-3.5 text-xs sm:text-sm text-[#99B0BE] leading-relaxed">
+                  {cert.summary}
+                </p>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                  <Award className="h-4 w-4 text-[#00A8E1]" />
+                  {cert.issuer.split("•")[0].trim()}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className="text-xs font-semibold text-[#00A8E1] hover:underline"
+                >
+                  Inspect →
+                </button>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
 
@@ -252,20 +236,19 @@ export default function CertificationsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-obsidian/90 backdrop-blur-xl p-4 sm:p-8"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
           >
             <motion.div
-              initial={prefersReducedMotion ? undefined : { scale: 0.94, opacity: 0 }}
+              initial={prefersReducedMotion ? undefined : { scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={prefersReducedMotion ? undefined : { scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              exit={prefersReducedMotion ? undefined : { scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl rounded-3xl border border-cyan-400/35 bg-panel/95 p-4 sm:p-6 shadow-neon-blue"
+              className="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-[#1B2530] p-4 sm:p-6 shadow-2xl"
             >
-              {/* Modal Controls */}
-              <div className="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
-                  Credential Preview ({activeIndex + 1} / {filtered.length})
+              <div className="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-white/10">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#00A8E1]">
+                  Credential {activeIndex + 1} of {filtered.length}
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -274,7 +257,7 @@ export default function CertificationsSection() {
                       setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length)
                     }
                     aria-label="Previous certificate"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#0F171E] text-white hover:border-[#00A8E1]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -282,15 +265,15 @@ export default function CertificationsSection() {
                     type="button"
                     onClick={() => setActiveIndex((activeIndex + 1) % filtered.length)}
                     aria-label="Next certificate"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#0F171E] text-white hover:border-[#00A8E1]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveIndex(null)}
-                    aria-label="Close fullscreen preview"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/10 text-red-200 hover:bg-red-500/20"
+                    aria-label="Close certificate preview"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#0F171E] text-white hover:border-red-400"
                   >
                     <X className="h-4 w-4" />
                   </button>

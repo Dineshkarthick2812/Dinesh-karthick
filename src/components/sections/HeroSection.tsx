@@ -2,18 +2,30 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BatteryCharging, Cpu, Download, Mail, MapPin, Radio } from "lucide-react";
-import { PROFILE } from "@/data/portfolioData";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  Bookmark,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Download,
+  Mail,
+  MapPin,
+  Play,
+  Plus,
+} from "lucide-react";
+import { PROFILE, PROJECTS, type ProjectItem } from "@/data/portfolioData";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 const MicrochipCanvas = dynamic(() => import("@/components/three/MicrochipCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="glass-panel rounded-3xl h-[340px] sm:h-[420px] lg:h-[460px] flex items-center justify-center border border-cyan-400/20">
-      <div className="flex flex-col items-center gap-3">
-        <Cpu className="h-12 w-12 text-cyan-300 animate-pulse" />
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300/80">
+    <div className="prime-panel rounded-2xl h-[280px] sm:h-[340px] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-2">
+        <Cpu className="h-10 w-10 text-[#00A8E1]" />
+        <span className="font-mono text-xs uppercase tracking-widest text-[#99B0BE]">
           Loading 3D Silicon Core...
         </span>
       </div>
@@ -21,196 +33,274 @@ const MicrochipCanvas = dynamic(() => import("@/components/three/MicrochipCanvas
   ),
 });
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  savedProjectIds?: string[];
+  onToggleSaveProject?: (id: string) => void;
+  onOpenProjectModal?: (project: ProjectItem) => void;
+}
+
+export default function HeroSection({
+  savedProjectIds = [],
+  onToggleSaveProject,
+  onOpenProjectModal,
+}: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [slideIndex, setSlideIndex] = useState(0);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [typedText, setTypedText] = useState(PROFILE.roles[0]);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [paused, setPaused] = useState(false);
 
+  // Smooth role cycle
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setTypedText(PROFILE.roles[0]);
-      return;
-    }
+    if (prefersReducedMotion) return;
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % PROFILE.roles.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion]);
 
-    const currentRole = PROFILE.roles[roleIndex];
-    const speed = isDeleting ? 28 : 52;
+  // Featured flagship projects auto-carousel
+  useEffect(() => {
+    if (prefersReducedMotion || paused) return;
+    const id = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % PROJECTS.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion, paused]);
 
-    const timeout = window.setTimeout(() => {
-      if (!isDeleting) {
-        const next = currentRole.slice(0, typedText.length + 1);
-        setTypedText(next);
-        if (next === currentRole) {
-          window.setTimeout(() => setIsDeleting(true), 1450);
-        }
-      } else {
-        const next = currentRole.slice(0, typedText.length - 1);
-        setTypedText(next);
-        if (next === "") {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % PROFILE.roles.length);
-        }
-      }
-    }, speed);
-
-    return () => window.clearTimeout(timeout);
-  }, [typedText, isDeleting, roleIndex, prefersReducedMotion]);
+  const featuredProject = PROJECTS[slideIndex];
+  const isSaved = savedProjectIds.includes(featuredProject.id);
 
   return (
     <section
       id="hero"
-      className="relative z-10 min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#131E29] via-[#0F171E] to-[#0F171E]"
     >
-      <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Hero Narrative */}
-          <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-6"
-          >
-            {/* Status Pill */}
-            <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-cyan-400/25 bg-slate-900/70 px-4 py-1.5 backdrop-blur-md">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                OPEN TO EMBEDDED & HARDWARE ROLES
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Featured Content */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Prime Verified Badge Row */}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#00A8E1] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Verified Portfolio
               </span>
-              <span className="hidden sm:inline text-slate-600">|</span>
-              <span className="inline-flex items-center gap-1 text-xs text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#99B0BE]">
+                <MapPin className="h-3.5 w-3.5 text-[#00A8E1]" />
                 {PROFILE.location}
               </span>
+              <span className="text-xs font-mono text-[#8197A4]">• Class of 2027</span>
             </div>
 
-            {/* Name */}
+            {/* Name & Role */}
             <div>
-              <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.28em] text-cyan-300/90 mb-2">
-                Hello, I am
-              </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.08]">
                 {PROFILE.name}
               </h1>
-            </div>
 
-            {/* Animated Role Typer */}
-            <div className="min-h-[2.75rem] flex items-center">
-              <div className="inline-flex items-center gap-2.5 rounded-xl border border-blue-400/25 bg-blue-500/10 px-4 py-2 backdrop-blur-sm">
-                <Radio className="h-4 w-4 text-cyan-300 shrink-0" />
-                <span className="font-mono text-sm sm:text-base font-medium text-cyan-200">
-                  {typedText}
-                  <span
-                    aria-hidden="true"
-                    className="ml-0.5 inline-block h-4 w-0.5 bg-cyan-300 align-middle animate-pulse"
-                  />
-                </span>
+              <div className="mt-2.5 h-7 flex items-center overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={roleIndex}
+                    initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-base sm:text-lg font-semibold text-[#00A8E1]"
+                  >
+                    {PROFILE.roles[roleIndex]}
+                  </motion.p>
+                </AnimatePresence>
               </div>
             </div>
 
-            {/* Tagline */}
-            <p className="text-xl sm:text-2xl font-medium leading-snug text-gradient-tech max-w-2xl">
+            {/* Tagline & Pitch */}
+            <p className="text-lg sm:text-xl font-medium text-slate-100 max-w-2xl">
               {PROFILE.tagline}
             </p>
-
-            <p className="text-sm sm:text-base text-slate-300/90 max-w-2xl leading-relaxed">
-              Final-year B.E. Electronics &amp; Communication Engineering undergraduate combining
-              microcontroller hardware prototyping, sensor telemetry, industrial manufacturing
-              exposure, and E-Mobility learning to engineer reliable connected systems.
+            <p className="text-sm sm:text-base text-[#99B0BE] max-w-2xl leading-relaxed">
+              Final-year B.E. Electronics &amp; Communication Engineering undergraduate building
+              reliable microcontroller prototypes, sensor-driven IoT telemetry, and industrial-grade
+              embedded hardware.
             </p>
 
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <MagneticButton
-                href={PROFILE.resumePath}
-                download="Dinesh_Karthick_D_Resume.pdf"
-                variant="primary"
-                ariaLabel="Download Dinesh Karthick D Resume PDF"
-              >
-                <Download className="h-4 w-4" />
-                Download Resume
-              </MagneticButton>
+            {/* Featured Carousel Highlight Box */}
+            <div className="prime-panel rounded-xl p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#00A8E1]">
+                  Featured Build {slideIndex + 1} of {PROJECTS.length} • {featuredProject.category}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-label="Previous featured project"
+                    onClick={() =>
+                      setSlideIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length)
+                    }
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#0F171E] text-slate-200 hover:border-[#00A8E1]"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next featured project"
+                    onClick={() => setSlideIndex((prev) => (prev + 1) % PROJECTS.length)}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#0F171E] text-slate-200 hover:border-[#00A8E1]"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
 
-              <MagneticButton href="#projects" variant="secondary">
-                Explore Projects
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </MagneticButton>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={featuredProject.id}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -12 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <h2 className="font-display text-base sm:text-lg font-bold text-white">
+                    {featuredProject.title}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-[#99B0BE] line-clamp-2">
+                    {featuredProject.shortDescription}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
-              <MagneticButton href="#contact" variant="ghost">
-                <Mail className="h-4 w-4 text-purple-300" />
-                Contact Me
-              </MagneticButton>
+              {/* Prime Hero Action Buttons */}
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                {onOpenProjectModal ? (
+                  <MagneticButton
+                    variant="primary"
+                    onClick={() => onOpenProjectModal(featuredProject)}
+                  >
+                    <Play className="h-4 w-4 fill-white" />
+                    Watch Case Study
+                  </MagneticButton>
+                ) : (
+                  <MagneticButton href="#projects" variant="primary">
+                    <Play className="h-4 w-4 fill-white" />
+                    Explore Projects
+                  </MagneticButton>
+                )}
+
+                {onToggleSaveProject && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleSaveProject(featuredProject.id)}
+                    aria-label={isSaved ? "Remove from saved list" : "Save project to watchlist"}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-4 py-3 text-sm font-semibold transition ${
+                      isSaved
+                        ? "border-[#00A8E1] bg-[#00A8E1]/15 text-white"
+                        : "border-white/20 bg-[#0F171E] text-slate-200 hover:border-white/40"
+                    }`}
+                  >
+                    {isSaved ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#00A8E1]" />
+                        Saved
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4" />
+                        Watchlist
+                      </>
+                    )}
+                  </button>
+                )}
+
+                <MagneticButton
+                  href={PROFILE.resumePath}
+                  download="Dinesh_Karthick_D_Resume.pdf"
+                  variant="secondary"
+                >
+                  <Download className="h-4 w-4 text-[#00A8E1]" />
+                  Download Resume
+                </MagneticButton>
+
+                <MagneticButton href="#contact" variant="ghost">
+                  <Mail className="h-4 w-4" />
+                  Contact
+                </MagneticButton>
+              </div>
             </div>
 
-            {/* Telemetry Key Metrics Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-              {[
-                { label: "Degree", value: "B.E. ECE", sub: "2023 – 2027" },
-                { label: "Hardware Builds", value: "03+", sub: "IoT & Robotics" },
-                { label: "Industry Tracks", value: "05", sub: "EV, VLSI, Auto" },
-                { label: "Core Stack", value: "MCU / IoT", sub: "ESP32 • Arduino" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="glass-panel rounded-2xl px-3.5 py-3 border border-cyan-400/15"
-                >
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    {stat.label}
-                  </span>
-                  <span className="block font-display text-lg font-bold text-white mt-0.5">
-                    {stat.value}
-                  </span>
-                  <span className="block text-[11px] text-cyan-300/80">{stat.sub}</span>
-                </div>
+            {/* Slide Indicator Dots */}
+            <div className="flex items-center gap-2">
+              {PROJECTS.map((proj, idx) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`View featured project ${idx + 1}: ${proj.title}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    slideIndex === idx ? "w-8 bg-[#00A8E1]" : "w-3 bg-white/25 hover:bg-white/45"
+                  }`}
+                />
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right 3D Microchip + Telemetry HUD */}
-          <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative"
-          >
-            <div className="relative glass-panel rounded-3xl p-4 sm:p-6 border border-cyan-400/25 shadow-neon-blue">
-              {/* Top HUD Bar */}
-              <div className="flex items-center justify-between border-b border-cyan-400/15 pb-3 mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-200">
-                    SILICON CORE // 3D INTERACTIVE
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] text-purple-300 border border-purple-400/30 bg-purple-500/10 px-2 py-0.5 rounded-md">
-                  MOVE POINTER
+          {/* Right 3D Microchip Showcase */}
+          <div className="lg:col-span-5">
+            <div className="prime-panel rounded-2xl p-4 sm:p-5 shadow-prime-card">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#99B0BE]">
+                  Hardware Architecture // 3D Core
+                </span>
+                <span className="inline-flex items-center gap-1 rounded bg-[#00A8E1]/15 px-2 py-0.5 text-[10px] font-semibold text-[#66D1F5]">
+                  <Bookmark className="h-3 w-3" />
+                  Interactive
                 </span>
               </div>
 
               <MicrochipCanvas />
 
-              {/* Animated EV & Robotic Status Pills */}
-              <div className="grid grid-cols-2 gap-2.5 pt-2">
-                <div className="flex items-center gap-2.5 rounded-xl border border-cyan-400/20 bg-slate-900/70 px-3 py-2">
-                  <BatteryCharging className="h-4 w-4 text-cyan-300 shrink-0" />
-                  <div className="leading-tight">
-                    <span className="block text-[10px] font-mono uppercase text-slate-400">
-                      E-Mobility
-                    </span>
-                    <span className="block text-xs font-medium text-white">Bajaj BEST @ PESU</span>
-                  </div>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-lg bg-[#0F171E] border border-white/10 px-3 py-2.5">
+                  <span className="block text-[10px] font-mono uppercase text-[#8197A4]">
+                    Primary Focus
+                  </span>
+                  <span className="block font-semibold text-white mt-0.5">
+                    Embedded &amp; IoT
+                  </span>
                 </div>
-                <div className="flex items-center gap-2.5 rounded-xl border border-purple-400/20 bg-slate-900/70 px-3 py-2">
-                  <Cpu className="h-4 w-4 text-purple-300 shrink-0" />
-                  <div className="leading-tight">
-                    <span className="block text-[10px] font-mono uppercase text-slate-400">
-                      Embedded &amp; IoT
-                    </span>
-                    <span className="block text-xs font-medium text-white">Arduino • ESP32</span>
-                  </div>
+                <div className="rounded-lg bg-[#0F171E] border border-white/10 px-3 py-2.5">
+                  <span className="block text-[10px] font-mono uppercase text-[#8197A4]">
+                    Industrial Track
+                  </span>
+                  <span className="block font-semibold text-white mt-0.5">
+                    E-Mobility &amp; VLSI
+                  </span>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </div>
+
+        {/* Prime Stats Strip */}
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            { value: "B.E. ECE", label: "Expected Graduation 2027", sub: "EPMCE, Hosur" },
+            { value: "05 Tracks", label: "Industrial & Lab Exposure", sub: "EV, VLSI, Auto, Power" },
+            { value: "03 Builds", label: "Hardware & IoT Projects", sub: "Arduino, RFID, Sensors" },
+            { value: "08+ Badges", label: "Certifications & Awards", sub: "AWS, Ideathon, KiCad" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="prime-panel rounded-xl px-4 py-3.5 flex flex-col justify-between"
+            >
+              <span className="font-display text-xl sm:text-2xl font-bold text-white">
+                {stat.value}
+              </span>
+              <span className="text-xs font-medium text-[#00A8E1] mt-1">{stat.label}</span>
+              <span className="text-[11px] text-[#8197A4] mt-0.5">{stat.sub}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

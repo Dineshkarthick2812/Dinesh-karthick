@@ -2,28 +2,26 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cpu, Download, Menu, X } from "lucide-react";
+import { Bookmark, Download, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolioData";
 
 const NAV_LINKS = [
+  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Education", href: "#education" },
+  { label: "Skills", href: "#skills" },
+  { label: "Journey", href: "#journey" },
+  { label: "Credentials", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ savedCount = 0 }: { savedCount?: number }) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("");
+  const [activeId, setActiveId] = useState("#hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,7 +42,7 @@ export default function Navbar() {
           }
         }
       },
-      { rootMargin: "-40% 0px -45% 0px" }
+      { rootMargin: "-35% 0px -50% 0px" }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -55,7 +53,7 @@ export default function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-lg focus:bg-cyan-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-lg focus:bg-[#00A8E1] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
@@ -63,68 +61,83 @@ export default function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-obsidian/80 backdrop-blur-xl border-b border-cyan-400/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-            : "py-5 bg-transparent"
+            ? "bg-[#0F171E]/95 backdrop-blur-md border-b border-white/10 shadow-lg"
+            : "bg-gradient-to-b from-[#0F171E]/95 via-[#0F171E]/60 to-transparent"
         }`}
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+          className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px]"
         >
-          {/* Brand Logo */}
-          <a
-            href="#hero"
-            className="group flex items-center gap-3 focus-visible:outline-none"
-            aria-label="Dinesh Karthick D Home"
-          >
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-300 shadow-neon-cyan transition-transform duration-300 group-hover:scale-105">
-              <Cpu className="h-5 w-5" />
+          {/* Prime-style Clean Wordmark */}
+          <a href="#hero" className="group flex flex-col leading-none">
+            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-white">
+              dinesh<span className="text-[#00A8E1]">karthick</span>
             </span>
-            <div className="leading-tight">
-              <span className="block font-display text-sm font-bold tracking-wider text-white">
-                DINESH KARTHICK D
-              </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300/80">
-                ECE // Embedded Systems
-              </span>
-            </div>
+            {/* Signature subtle Prime-inspired arc */}
+            <svg viewBox="0 0 110 10" className="w-24 h-2.5 mt-0.5" aria-hidden="true">
+              <path
+                d="M4 3 Q55 10 102 3"
+                fill="none"
+                stroke="#00A8E1"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path d="M96 1 L104 3 L99 8" fill="none" stroke="#00A8E1" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </a>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-1 rounded-full border border-slate-700/60 bg-slate-900/55 px-2 py-1.5 backdrop-blur-md">
+          {/* Desktop Navigation Tabs */}
+          <ul className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.href;
               return (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 ${
-                      isActive ? "text-cyan-200" : "text-slate-300 hover:text-white"
+                    className={`relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+                      isActive ? "text-white" : "text-[#99B0BE] hover:text-white"
                     }`}
                   >
+                    {link.label}
                     {isActive && (
                       <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-cyan-500/15 border border-cyan-400/35"
+                        layoutId="prime-nav-underline"
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-[#00A8E1]"
                       />
                     )}
-                    <span className="relative z-10">{link.label}</span>
                   </a>
                 </li>
               );
             })}
           </ul>
 
-          {/* Right Action */}
+          {/* Right Prime Actions */}
           <div className="hidden lg:flex items-center gap-3">
+            {savedCount > 0 && (
+              <a
+                href="#projects"
+                title="Saved Projects Watchlist"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#1B2530] px-3 py-2 text-xs font-medium text-slate-200 hover:border-[#00A8E1]/60"
+              >
+                <Bookmark className="h-3.5 w-3.5 text-[#00A8E1] fill-[#00A8E1]" />
+                <span>Saved ({savedCount})</span>
+              </a>
+            )}
             <a
               href={PROFILE.resumePath}
               download="Dinesh_Karthick_D_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-200 transition-all hover:bg-cyan-500/20 hover:border-cyan-300 hover:shadow-neon-cyan"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#1B2530] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#232F3E] hover:border-[#00A8E1]/50"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 text-[#00A8E1]" />
               Resume
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-lg bg-[#00A8E1] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1A98FF]"
+            >
+              Hire Me
             </a>
           </div>
 
@@ -134,21 +147,21 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/25 bg-slate-900/70 text-cyan-200"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#1B2530] text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </nav>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="lg:hidden overflow-hidden border-t border-cyan-400/15 bg-obsidian/95 backdrop-blur-xl"
+              transition={{ duration: 0.22 }}
+              className="lg:hidden overflow-hidden border-t border-white/10 bg-[#0F171E]"
             >
               <div className="mx-auto max-w-7xl px-4 py-4 space-y-1">
                 {NAV_LINKS.map((link) => (
@@ -156,24 +169,31 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                    className={`block rounded-lg px-4 py-2.5 text-sm font-medium ${
                       activeId === link.href
-                        ? "bg-cyan-500/15 text-cyan-200 border border-cyan-400/30"
-                        : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                        ? "bg-[#1B2530] text-white border-l-2 border-[#00A8E1]"
+                        : "text-[#99B0BE] hover:bg-[#1B2530] hover:text-white"
                     }`}
                   >
                     {link.label}
                   </a>
                 ))}
-                <div className="pt-2">
+                <div className="pt-3 flex gap-2">
                   <a
                     href={PROFILE.resumePath}
                     download="Dinesh_Karthick_D_Resume.pdf"
                     onClick={() => setMobileOpen(false)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#00A8E1] px-4 py-2.5 text-sm font-semibold text-white"
                   >
                     <Download className="h-4 w-4" />
-                    Download Resume (PDF)
+                    Resume PDF
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 inline-flex items-center justify-center rounded-lg border border-white/15 bg-[#1B2530] px-4 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Hire Me
                   </a>
                 </div>
               </div>

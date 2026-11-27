@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Check,
+  CheckCircle2,
   Copy,
   Download,
   Github,
@@ -59,16 +60,15 @@ export default function ContactSection() {
         });
         if (!res.ok) throw new Error("Failed to send");
         setStatus("sent");
-        setFeedback("Message transmitted successfully! Dinesh will respond shortly.");
+        setFeedback("Message sent successfully! Dinesh will reply shortly.");
         setFormData({ name: "", email: "", subject: "", message: "" });
         return;
       } catch {
         setStatus("error");
-        setFeedback("Could not reach form endpoint. Opening your email client as backup...");
+        setFeedback("Could not reach endpoint. Opening your email client as backup...");
       }
     }
 
-    // Direct mailto fallback when Formspree endpoint isn't configured
     const mailSubject = encodeURIComponent(
       formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`
     );
@@ -83,148 +83,143 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative z-10 py-20 sm:py-28 scroll-mt-20">
+    <section id="contact" className="py-16 sm:py-24 scroll-mt-20 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="07 // Connect & Collaborate"
-          title="Let's Engineer"
-          highlight="Together"
-          subtitle="Open to internships, entry-level Embedded Systems & Hardware Engineering roles, IoT collaborations, and E-Mobility technical discussions."
+          eyebrow="Start a Conversation"
+          title="Recruiter &"
+          highlight="Collaboration Pass"
+          subtitle="Available for internships, graduate Embedded Systems & Hardware Engineering roles, IoT prototyping, and E-Mobility engineering discussions."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Contact Details & Resume Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Contact Subscription-Style Card */}
           <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5 space-y-5"
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-5 prime-panel rounded-2xl p-6 sm:p-7 space-y-5"
           >
-            <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-cyan-400/20 space-y-5">
-              <h3 className="font-display text-lg font-bold text-white">
-                Direct Communication Channels
-              </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-lg font-bold text-white">Direct Channels</h3>
+              <span className="inline-flex items-center gap-1 rounded bg-[#00A8E1]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#66D1F5]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Open to Work
+              </span>
+            </div>
 
-              {/* Email with Copy */}
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-                    <Mail className="h-4 w-4" />
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0F171E] p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B2530] text-[#00A8E1]">
+                  <Mail className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase text-[#8197A4]">
+                    Email
                   </span>
-                  <div className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase text-slate-400">
-                      Email
-                    </span>
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="block truncate text-sm font-medium text-white hover:text-cyan-300"
-                    >
-                      {PROFILE.email}
-                    </a>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-mono text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Phone & Location */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                <a
-                  href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 transition hover:border-blue-400/40"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-300">
-                    <Phone className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <span className="block font-mono text-[10px] uppercase text-slate-400">
-                      Phone
-                    </span>
-                    <span className="block text-sm font-medium text-white">{PROFILE.phone}</span>
-                  </div>
-                </a>
-
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-400/30 bg-purple-500/10 text-purple-300">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <span className="block font-mono text-[10px] uppercase text-slate-400">
-                      Location
-                    </span>
-                    <span className="block text-sm font-medium text-white">{PROFILE.location}</span>
-                  </div>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="block truncate text-sm font-medium text-white hover:text-[#00A8E1]"
+                  >
+                    {PROFILE.email}
+                  </a>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-[#1B2530] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-[#00A8E1]"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
 
-              {/* Social Links */}
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-xs font-semibold text-blue-200 transition hover:bg-blue-500/20 hover:border-blue-300"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  LinkedIn
-                </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-purple-400/30 bg-purple-500/10 px-4 py-3 text-xs font-semibold text-purple-200 transition hover:bg-purple-500/20 hover:border-purple-300"
-                >
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </a>
-              </div>
+            <div className="space-y-3">
+              <a
+                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0F171E] p-3.5 transition hover:border-[#00A8E1]/50"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B2530] text-[#00A8E1]">
+                  <Phone className="h-4 w-4" />
+                </span>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase text-[#8197A4]">
+                    Phone
+                  </span>
+                  <span className="block text-sm font-medium text-white">{PROFILE.phone}</span>
+                </div>
+              </a>
 
-              {/* Resume Download */}
-              <div className="pt-2">
-                <MagneticButton
-                  href={PROFILE.resumePath}
-                  download="Dinesh_Karthick_D_Resume.pdf"
-                  variant="primary"
-                  className="w-full"
-                >
-                  <Download className="h-4 w-4" />
-                  Download Official Resume (PDF)
-                </MagneticButton>
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0F171E] p-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B2530] text-[#00A8E1]">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <div>
+                  <span className="block font-mono text-[10px] uppercase text-[#8197A4]">
+                    Location
+                  </span>
+                  <span className="block text-sm font-medium text-white">{PROFILE.location}</span>
+                </div>
               </div>
             </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-xs font-semibold text-white transition hover:border-[#00A8E1]"
+              >
+                <Linkedin className="h-4 w-4 text-[#00A8E1]" />
+                LinkedIn
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-xs font-semibold text-white transition hover:border-[#00A8E1]"
+              >
+                <Github className="h-4 w-4 text-[#00A8E1]" />
+                GitHub
+              </a>
+            </div>
+
+            <MagneticButton
+              href={PROFILE.resumePath}
+              download="Dinesh_Karthick_D_Resume.pdf"
+              variant="primary"
+              className="w-full"
+            >
+              <Download className="h-4 w-4" />
+              Download Official Resume (PDF)
+            </MagneticButton>
           </motion.div>
 
-          {/* Interactive Contact Form */}
+          {/* Inquiry Form */}
           <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-400/20"
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
+            className="lg:col-span-7 prime-panel rounded-2xl p-6 sm:p-8"
           >
             <h3 className="font-display text-lg font-bold text-white mb-1">
-              Send a Direct Message
+              Send a Direct Inquiry
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Recruiters and engineering leads can reach out directly regarding internships,
-              graduate roles, or hardware project discussions.
+            <p className="text-xs sm:text-sm text-[#99B0BE] mb-6">
+              Share internship details, interview availability, or engineering project questions.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -232,7 +227,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-[#99B0BE] mb-1.5"
                   >
                     Your Name *
                   </label>
@@ -242,15 +237,15 @@ export default function ContactSection() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Recruiter / Engineer Name"
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    placeholder="Recruiter / Hiring Manager"
+                    className="w-full rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#00A8E1] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-[#99B0BE] mb-1.5"
                   >
                     Email Address *
                   </label>
@@ -261,7 +256,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#00A8E1] focus:outline-none"
                   />
                 </div>
               </div>
@@ -269,7 +264,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-[#99B0BE] mb-1.5"
                 >
                   Subject
                 </label>
@@ -278,15 +273,15 @@ export default function ContactSection() {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="Embedded Systems Internship / Hardware Role"
-                  className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  placeholder="Embedded Systems Internship / Graduate Role"
+                  className="w-full rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#00A8E1] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-[#99B0BE] mb-1.5"
                 >
                   Message *
                 </label>
@@ -296,15 +291,15 @@ export default function ContactSection() {
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Share role details, interview schedule, or collaboration ideas..."
-                  className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none resize-y"
+                  placeholder="Share role details, interview schedule, or hardware project notes..."
+                  className="w-full rounded-lg border border-white/15 bg-[#0F171E] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#00A8E1] focus:outline-none resize-y"
                 />
               </div>
 
               {feedback && (
                 <p
                   role="status"
-                  className={`rounded-xl border px-4 py-2.5 text-xs sm:text-sm ${
+                  className={`rounded-lg border px-4 py-2.5 text-xs sm:text-sm ${
                     status === "error"
                       ? "border-red-400/40 bg-red-500/10 text-red-200"
                       : "border-emerald-400/40 bg-emerald-500/10 text-emerald-200"
@@ -317,11 +312,11 @@ export default function ContactSection() {
               <div className="pt-1">
                 <MagneticButton
                   type="submit"
-                  variant="secondary"
+                  variant="primary"
                   disabled={status === "sending"}
                 >
-                  <Send className="h-4 w-4 text-cyan-300" />
-                  {status === "sending" ? "Transmitting..." : "Transmit Message"}
+                  <Send className="h-4 w-4" />
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </MagneticButton>
               </div>
             </form>

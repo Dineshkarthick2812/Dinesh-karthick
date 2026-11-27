@@ -1,5 +1,8 @@
 import type { AccentColor } from "@/data/portfolioData";
 
+/**
+ * Clean Prime Video inspired slate & steel-blue accent tokens (no neon colors).
+ */
 export const ACCENT_THEME: Record<
   AccentColor,
   {
@@ -14,33 +17,33 @@ export const ACCENT_THEME: Record<
   }
 > = {
   cyan: {
-    border: "border-cyan-400/20",
-    hoverBorder: "hover:border-cyan-400/50",
-    glow: "hover:shadow-neon-cyan",
-    badge: "bg-cyan-500/10 text-cyan-300 border-cyan-400/30",
-    text: "text-cyan-300",
-    dot: "bg-cyan-400",
-    line: "from-cyan-400/80 to-blue-500/20",
-    hex: "#22d3ee",
+    border: "border-white/10",
+    hoverBorder: "hover:border-[#00A8E1]/60",
+    glow: "hover:shadow-prime-hover",
+    badge: "bg-[#00A8E1]/15 text-[#66D1F5] border-[#00A8E1]/35",
+    text: "text-[#00A8E1]",
+    dot: "bg-[#00A8E1]",
+    line: "from-[#00A8E1] to-[#1A98FF]/30",
+    hex: "#00A8E1",
   },
   blue: {
-    border: "border-blue-400/20",
-    hoverBorder: "hover:border-blue-400/50",
-    glow: "hover:shadow-neon-blue",
-    badge: "bg-blue-500/10 text-blue-300 border-blue-400/30",
-    text: "text-blue-300",
-    dot: "bg-blue-400",
-    line: "from-blue-400/80 to-purple-500/20",
-    hex: "#3b82f6",
+    border: "border-white/10",
+    hoverBorder: "hover:border-[#1A98FF]/60",
+    glow: "hover:shadow-prime-hover",
+    badge: "bg-[#1A98FF]/15 text-[#80C4FF] border-[#1A98FF]/35",
+    text: "text-[#1A98FF]",
+    dot: "bg-[#1A98FF]",
+    line: "from-[#1A98FF] to-slate-500/30",
+    hex: "#1A98FF",
   },
   purple: {
-    border: "border-purple-400/20",
-    hoverBorder: "hover:border-purple-400/50",
-    glow: "hover:shadow-neon-purple",
-    badge: "bg-purple-500/10 text-purple-300 border-purple-400/30",
-    text: "text-purple-300",
-    dot: "bg-purple-400",
-    line: "from-purple-400/80 to-cyan-400/20",
-    hex: "#a855f7",
+    border: "border-white/10",
+    hoverBorder: "hover:border-slate-400/50",
+    glow: "hover:shadow-prime-hover",
+    badge: "bg-slate-700/40 text-slate-200 border-slate-500/40",
+    text: "text-sky-300",
+    dot: "bg-sky-400",
+    line: "from-sky-400 to-slate-600/30",
+    hex: "#38BDF8",
   },
 };

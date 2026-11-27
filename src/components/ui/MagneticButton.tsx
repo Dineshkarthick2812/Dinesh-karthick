@@ -18,8 +18,7 @@ interface MagneticButtonProps {
 }
 
 /**
- * Interactive magnetic button/anchor with subtle spring attraction on hover
- * and accessible reduced-motion support.
+ * Clean Prime-style rounded action button with subtle hover lift.
  */
 export default function MagneticButton({
   children,
@@ -44,8 +43,8 @@ export default function MagneticButton({
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     setOffset({
-      x: (e.clientX - centerX) * 0.22,
-      y: (e.clientY - centerY) * 0.22,
+      x: (e.clientX - centerX) * 0.12,
+      y: (e.clientY - centerY) * 0.12,
     });
   };
 
@@ -55,25 +54,19 @@ export default function MagneticButton({
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white shadow-neon-cyan border border-cyan-300/40 hover:brightness-110",
+      "bg-[#00A8E1] text-white border border-[#00A8E1] hover:bg-[#1A98FF] hover:border-[#1A98FF] shadow-md",
     secondary:
-      "glass-panel text-cyan-200 border border-cyan-400/35 hover:border-cyan-300/70 hover:shadow-neon-cyan",
+      "bg-[#1B2530] text-white border border-white/15 hover:bg-[#232F3E] hover:border-[#00A8E1]/60",
     ghost:
-      "bg-slate-900/50 text-slate-200 border border-slate-700/70 hover:border-purple-400/50 hover:text-white",
+      "bg-transparent text-slate-200 border border-white/15 hover:bg-white/10 hover:text-white",
   }[variant];
 
-  const baseClasses = `group relative inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 overflow-hidden cursor-pointer select-none ${variantClasses} ${
+  const baseClasses = `group relative inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer select-none ${variantClasses} ${
     disabled ? "opacity-60 pointer-events-none" : ""
   } ${className}`;
 
   const innerContent = (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-      />
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </>
+    <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
   );
 
   return (
@@ -82,7 +75,7 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: "spring", stiffness: 260, damping: 18, mass: 0.4 }}
+      transition={{ type: "spring", stiffness: 280, damping: 22, mass: 0.4 }}
       className="inline-block"
     >
       {href ? (
@@ -93,7 +86,6 @@ export default function MagneticButton({
           rel={rel}
           onClick={onClick}
           aria-label={ariaLabel}
-          data-magnetic="true"
           className={baseClasses}
         >
           {innerContent}
@@ -104,7 +96,6 @@ export default function MagneticButton({
           onClick={onClick}
           disabled={disabled}
           aria-label={ariaLabel}
-          data-magnetic="true"
           className={baseClasses}
         >
           {innerContent}

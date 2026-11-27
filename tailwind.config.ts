@@ -9,40 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#050814",
-        void: "#080d1f",
-        panel: "#0c142b",
-        electric: "#3b82f6",
-        cyanpulse: "#06b6d4",
-        neonglow: "#22d3ee",
-        plasma: "#a855f7",
-        violetcore: "#7c3aed",
+        primeBg: "#0F171E",
+        primeSurface: "#1B2530",
+        primeCard: "#232F3E",
+        primeBlue: "#00A8E1",
+        primeSky: "#1A98FF",
+        primeMuted: "#8197A4",
       },
       fontFamily: {
-        sans: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        display: ["var(--font-orbitron)", "var(--font-space-grotesk)", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "circuit-grid":
-          "linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px)",
+        sans: ['"Inter"', '"Segoe UI"', "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        "neon-cyan": "0 0 24px rgba(34, 211, 238, 0.28), inset 0 0 12px rgba(34, 211, 238, 0.08)",
-        "neon-blue": "0 0 28px rgba(59, 130, 246, 0.3), inset 0 0 14px rgba(59, 130, 246, 0.08)",
-        "neon-purple": "0 0 28px rgba(168, 85, 247, 0.28), inset 0 0 14px rgba(168, 85, 247, 0.08)",
-      },
-      animation: {
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "spin-slow": "spin 18s linear infinite",
-        "scanline": "scanline 6s linear infinite",
-      },
-      keyframes: {
-        scanline: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(400%)" },
-        },
+        "prime-card": "0 12px 32px rgba(0, 0, 0, 0.45)",
+        "prime-hover": "0 18px 40px rgba(0, 0, 0, 0.65)",
       },
     },
   },
