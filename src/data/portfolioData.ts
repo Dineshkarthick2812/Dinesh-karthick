@@ -101,7 +101,7 @@ export const PROFILE = {
   githubUrl: "https://github.com/Dineshkarthick2812",
   /** EDITABLE PLACEHOLDER: Optional Formspree endpoint (e.g. https://formspree.io/f/your-id) */
   formspreeEndpoint: "",
-  resumePath: "/Dinesh_Karthick_D_Resume.pdf",
+  resumePath: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Dinesh_Karthick_D_Resume.pdf`,
   aboutHeadline:
     "Bridging silicon-level hardware, intelligent telemetry, and next-generation mobility systems.",
   aboutParagraphs: [
